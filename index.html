@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATYR · Briefs ouverts</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ATYR Briefs">
+<link id="mf" rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/atyr-180.png">
+<link rel="icon" href="/icons/atyr-192.png">
+<link rel="stylesheet" href="/shell.css">
+</head>
+<body>
+<div id="sp"><img src="/icons/atyr-512.png" alt="ATYR"></div>
+<p id="fb"><a id="fbl" target="_top">Ouvrir mon espace ATYR</a></p>
+<script>
+  var BASE = 'https://script.google.com/macros/s/AKfycbw7zELLQZlcbVUc7utmxWwKVnChDFGdYAUkSPl57e6S5bPCDllbrR94UGDf67z4Aw7aJw/exec';
+  var url=BASE+'?p=briefs';
+  var f = document.createElement('iframe');
+  f.src = url; f.title = 'ATYR · Briefs ouverts'; f.setAttribute('allow', 'clipboard-write; fullscreen');
+  f.onload = function () { document.getElementById('sp').className = 'off'; };
+  document.body.appendChild(f);
+  document.getElementById('fbl').href = url;
+  setTimeout(function () { if (document.getElementById('sp').className !== 'off') document.getElementById('fb').style.display = 'block'; }, 8000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+</script>
+</body>
+</html>
